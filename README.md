@@ -1,6 +1,6 @@
 # Downshift Parallel
 
-A Windows app for downloading individual videos from YouTube, Facebook, TikTok and Instagram. Paste a batch of links, choose a quality for each video and run up to six downloads at once.
+A Windows app for downloading videos from YouTube, Facebook, TikTok, Instagram, Pinterest and X (Twitter). Mix YouTube MP3 audio and regular videos in one queue, with up to six downloads at once.
 
 **[Open the executable on GitHub](./Downshift%20Parallel.exe)** and click **Download raw file**. Save it anywhere on your PC. Complete the setup below before the first download.
 
@@ -13,7 +13,7 @@ The only file you need from this repository is `Downshift Parallel.exe`. The int
 | Windows 10 or 11, 64-bit, with [.NET Framework 4.8 or 4.8.1](https://dotnet.microsoft.com/en-us/download/dotnet-framework/net481) | Runs the desktop interface. Most current Windows installations already include it. |
 | [Python 3.12 for Windows](https://www.python.org/downloads/release/python-31210/) | Runs the download helper. This build looks for the current user's Python 3.12 installation. |
 | [yt-dlp](https://github.com/yt-dlp/yt-dlp) Python package | Reads video details and downloads streams. Installing only `yt-dlp.exe` will leave the Python module missing. |
-| [FFmpeg](https://ffmpeg.org/download.html#build-windows) with `ffmpeg.exe` and `ffprobe.exe` | Checks media and joins separate video and audio streams. Both commands must be available. |
+| [FFmpeg](https://ffmpeg.org/download.html#build-windows) with `ffmpeg.exe` and `ffprobe.exe` | Checks media, merges separate streams and converts YouTube audio to MP3. Both commands must be available. |
 | [Node.js](https://nodejs.org/en/download) 22 or newer | Provides JavaScript support for YouTube. Node.js 24 was tested. |
 | [Pillow](https://pypi.org/project/pillow/) (optional) | Displays some thumbnail formats. |
 
@@ -45,11 +45,21 @@ The only file you need from this repository is `Downshift Parallel.exe`. The int
 
 1. Double-click **Downshift Parallel.exe**.
 2. Copy one or more video links, preferably one per line. Click **Paste** to add them directly, or paste into the field and click **Add links**.
-3. Wait for the previews. Choose a quality in each row. The first available option is selected by default.
+3. Wait for the previews. Choose a resolution in each row, or select **MP3 audio** for a YouTube link. The first available video quality is selected by default.
 4. Choose a folder under **Save to**. The default is your Windows Downloads folder.
 5. Set **Parallel downloads** from 1 to 6. The default is 3. Click **Download all** or **Download** on one row.
 
 Add more videos while other downloads run. **Cancel**, **Resume** and **Retry** affect only their own row. **Show file** opens the saved file in Explorer. **Clear completed** removes finished rows and leaves files on disk.
+
+## YouTube audio only
+
+Paste a YouTube video or Shorts link. Once the row says **Ready**, open its resolution dropdown, scroll to **MP3 audio** and click **Download**. Downshift prefers an audio-only stream and uses FFmpeg to save a single MP3. If only a combined stream is available, it extracts the audio from that stream. MP3 conversion is lossy. The option appears only when the video has a usable audio track.
+
+## Pinterest and X
+
+- **Pinterest** supports individual video Pins. Copy the Pin link, not the board address. Photo-only Pins have no video to download.
+- **X** supports public video posts from both x.com and twitter.com. For a post with several videos, open the individual video and copy its link, including the video number when present.
+- Short links from pin.it and t.co must lead to a supported post on the same platform. If the link fails, open the post in a browser and copy the full address.
 
 ## Troubleshooting
 
@@ -70,5 +80,5 @@ Get-FileHash -Algorithm SHA256 -LiteralPath ".\Downshift Parallel.exe"
 Expected SHA-256 for this build
 
 ~~~text
-26F98E11A5EE32D529033A3C7970DB964AE0970D699920D84968B0EFCD8F4F07
+DF34FDEBB08676A82ABD8893FD7C0F350DED48C39D2453D2DDE831F9CE727436
 ~~~
